@@ -1,0 +1,1078 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borrowly | Rent What You Need</title>
+<style>
+:root {
+  --background: #FFF9F0;
+  --surface: #FFFEFC;
+  --primary: #DCD0F2;
+  --primary-dark: #8971B5;
+  --primary-deep: #655080;
+  --text: #393344;
+  --muted: #88818F;
+  --pink: #F6DCE3;
+  --sage: #E5EBD9;
+  --yellow: #F8E9B9;
+  --border: #EFE7E0;
+  --shadow: 0 8px 25px rgba(101,80,128,.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--primary-deep);
+}
+
+.logo span {
+  color: #C18FA9;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: var(--primary-dark);
+}
+
+.primary-btn {
+  background: var(--primary-dark);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+.primary-btn:hover {
+  background: var(--primary-deep);
+}
+
+.secondary-btn {
+  background: var(--pink);
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  padding: 11px 17px;
+}
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg,#F6DCE3,#E9DFF8,#FFF3DC);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: clamp(36px,5vw,58px);
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--primary-deep);
+}
+
+.hero p {
+  color: #625B6B;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.hero-art {
+  font-size: 125px;
+  background: rgba(255,255,255,.45);
+  border-radius: 35px;
+  padding: 30px;
+}
+
+.search-area {
+  max-width: 1050px;
+  margin: -28px auto 35px;
+  padding: 0 20px;
+  position: relative;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 13px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  min-width: 0;
+}
+
+main {
+  padding: 15px 7% 70px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 25px;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-deep);
+  font-weight: bold;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 22px;
+}
+
+.toolbar select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(235px,1fr));
+  gap: 23px;
+}
+
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: .2s;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+}
+
+.item-image {
+  height: 180px;
+  background: linear-gradient(135deg,var(--pink),var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 75px;
+  overflow: hidden;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-info {
+  padding: 17px;
+}
+
+.item-category {
+  display: inline-block;
+  background: var(--sage);
+  color: #58664D;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  margin-bottom: 11px;
+}
+
+.item-info h3 {
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.location {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--primary-deep);
+  margin-bottom: 15px;
+}
+
+.price small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button {
+  flex: 1;
+}
+
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 55px 20px;
+  background: white;
+  border-radius: 18px;
+  color: var(--muted);
+}
+
+.features {
+  background: white;
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 29px;
+  margin-bottom: 35px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 22px;
+}
+
+.feature {
+  background: var(--background);
+  padding: 27px 20px;
+  border-radius: 18px;
+}
+
+.feature-icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
+
+.feature h3 {
+  margin-bottom: 9px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer {
+  background: #393344;
+  color: white;
+  padding: 35px 7%;
+  text-align: center;
+}
+
+footer .logo {
+  color: white;
+  margin-bottom: 12px;
+}
+
+footer p {
+  color: #D7D0DF;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(40,30,50,.55);
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 510px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 27px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  border: none;
+  background: var(--pink);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  font-size: 19px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: white;
+  color: var(--text);
+  outline-color: var(--primary-dark);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.detail-image {
+  height: 190px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,var(--pink),var(--primary));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 75px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-description {
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 14px 0;
+}
+
+#notice {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  background: var(--primary-deep);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none;
+  max-width: 320px;
+}
+
+#notice.show {
+  display: block;
+}
+
+.request-card {
+  background: var(--background);
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.request-card p {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  main {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .search-box {
+    flex-wrap: wrap;
+  }
+
+  .search-box input {
+    flex-basis: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Borrowly<span>.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#browse">Explore</a>
+    <a href="#features">How It Works</a>
+    <a href="#" onclick="showRequests(event)">My Requests</a>
+    <button class="primary-btn" onclick="openListing()">+ List an Item</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Why buy when you can <span>borrow?</span></h1>
+    <p>Find what you need, rent it from people around you, and make everyday life easier. Save money, share more, and waste less.</p>
+    <button class="primary-btn" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Explore Items</button>
+  </div>
+  <div class="hero-art">🛍️</div>
+</section>
+
+<div class="search-area">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search cameras, books, bicycles...">
+    <button class="primary-btn" onclick="renderItems()">Search</button>
+  </div>
+</div>
+
+<main id="browse">
+  <div class="section-heading">
+    <h2>Discover Items</h2>
+    <button class="primary-btn" onclick="openListing()">+ List an Item</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-category="All">All Items</button>
+    <button class="filter-btn" data-category="Electronics">Electronics</button>
+    <button class="filter-btn" data-category="Sports">Sports</button>
+    <button class="filter-btn" data-category="Fashion">Fashion</button>
+    <button class="filter-btn" data-category="Books">Books</button>
+    <button class="filter-btn" data-category="Other">Other</button>
+  </div>
+
+  <div class="toolbar">
+    <select id="sortSelect">
+      <option value="default">Sort: Recommended</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <div class="items-grid" id="itemsGrid"></div>
+</main>
+
+<section class="features" id="features">
+  <h2>Borrow Better, Live Smarter</h2>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">🔍</div>
+      <h3>Find What You Need</h3>
+      <p>Explore useful items listed by people in your community.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💜</div>
+      <h3>Save Money</h3>
+      <p>Rent things when you need them instead of buying them.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <h3>Share Easily</h3>
+      <p>List your belongings and let others make good use of them.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Borrowly.</div>
+  <p>Live smarter, borrow more, and buy less.</p>
+  <p style="margin-top:15px">© 2026 Borrowly. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="listingModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('listingModal')">×</button>
+    <h2>List Your Item</h2>
+    <form id="listingForm">
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" id="itemName" required maxlength="80">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="itemCategory" required>
+          <option value="">Choose a category</option>
+          <option>Electronics</option>
+          <option>Sports</option>
+          <option>Fashion</option>
+          <option>Books</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="itemLocation" required>
+      </div>
+      <div class="form-group">
+        <label>Daily Rental Price (EGP)</label>
+        <input type="number" id="itemPrice" min="1" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="itemDescription" required maxlength="1000"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Item Image (Optional)</label>
+        <input type="file" id="itemImage" accept="image/*">
+        <p class="form-note">Maximum image size: 2MB.</p>
+      </div>
+      <button class="primary-btn full-btn" type="submit">Publish Listing</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-content" id="detailContent"></div>
+</div>
+
+<div class="modal" id="requestModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('requestModal')">×</button>
+    <h2>Request Rental</h2>
+    <p id="requestItemName" style="margin-bottom:18px;color:var(--muted)"></p>
+    <form id="requestForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="renterName" required>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="renterEmail" required>
+      </div>
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" id="rentalDate" required>
+      </div>
+      <div class="form-group">
+        <label>Number of Days</label>
+        <input type="number" id="rentalDays" min="1" max="365" value="1" required>
+      </div>
+      <p id="rentalEstimate" style="margin:15px 0;color:var(--primary-deep);font-weight:bold"></p>
+      <button class="primary-btn full-btn" type="submit">Send Rental Request</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="requestsModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('requestsModal')">×</button>
+    <h2>My Rental Requests</h2>
+    <div id="requestsContent"></div>
+  </div>
+</div>
+
+<div id="notice"></div>
+
+<script>
+const itemEmojis = {
+  "Canon Camera": "📷",
+  "Mountain Bicycle": "🚲",
+  "Designer Handbag": "👜",
+  "Scientific Calculator": "🧮",
+  "Novel Collection": "📚",
+  "Projector": "📽️"
+};
+
+const categoryEmojis = {
+  Electronics: "💻",
+  Sports: "⚽",
+  Fashion: "👜",
+  Books: "📚",
+  Other: "📦"
+};
+
+const defaultItems = [
+  {
+    id: 1,
+    name: "Canon Camera",
+    category: "Electronics",
+    location: "Alexandria",
+    price: 350,
+    description: "Canon camera available for daily rental. Perfect for photography, trips, and special occasions.",
+    emoji: "📷",
+    image: ""
+  },
+  {
+    id: 2,
+    name: "Mountain Bicycle",
+    category: "Sports",
+    location: "Alexandria",
+    price: 120,
+    description: "Mountain bicycle suitable for outdoor adventures, exercise, and exploring the city.",
+    emoji: "🚲",
+    image: ""
+  },
+  {
+    id: 3,
+    name: "Designer Handbag",
+    category: "Fashion",
+    location: "Cairo",
+    price: 200,
+    description: "Elegant designer handbag available for rent for special occasions and events.",
+    emoji: "👜",
+    image: ""
+  },
+  {
+    id: 4,
+    name: "Scientific Calculator",
+    category: "Other",
+    location: "Alexandria",
+    price: 45,
+    description: "Scientific calculator available for students, studying, and exams.",
+    emoji: "🧮",
+    image: ""
+  },
+  {
+    id: 5,
+    name: "Novel Collection",
+    category: "Books",
+    location: "Cairo",
+    price: 30,
+    description: "A collection of interesting novels available for daily rental.",
+    emoji: "📚",
+    image: ""
+  },
+  {
+    id: 6,
+    name: "Projector",
+    category: "Electronics",
+    location: "Alexandria",
+    price: 250,
+    description: "Projector available for presentations, study sessions, and movie nights.",
+    emoji: "📽️",
+    image: ""
+  }
+];
+
+let items = JSON.parse(localStorage.getItem("borrowlyItems"));
+
+if (!Array.isArray(items)) {
+  items = defaultItems;
+  saveItems();
+} else {
+  defaultItems.forEach(defaultItem => {
+    const exists = items.some(item => item.name === defaultItem.name);
+    if (!exists) items.push(defaultItem);
+  });
+  saveItems();
+}
+
+let requests = JSON.parse(localStorage.getItem("borrowlyRequests")) || [];
+let selectedCategory = "All";
+let selectedItem = null;
+
+function saveItems() {
+  localStorage.setItem("borrowlyItems", JSON.stringify(items));
+}
+
+function saveRequests() {
+  localStorage.setItem("borrowlyRequests", JSON.stringify(requests));
+}
+
+function showNotice(message) {
+  const notice = document.getElementById("notice");
+  notice.textContent = message;
+  notice.classList.add("show");
+  setTimeout(() => notice.classList.remove("show"), 3000);
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function getEmoji(item) {
+  return itemEmojis[item.name] || categoryEmojis[item.category] || "📦";
+}
+
+function getImage(item) {
+  if (item.image) {
+    return `<div class="item-image"><img src="${item.image}" alt="${escapeHtml(item.name)}"></div>`;
+  }
+  return `<div class="item-image">${getEmoji(item)}</div>`;
+}
+
+function renderItems() {
+  const grid = document.getElementById("itemsGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+  const sort = document.getElementById("sortSelect").value;
+
+  let filtered = items.filter(item => {
+    const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
+    const matchesSearch = [item.name,item.category,item.location,item.description]
+      .some(value => String(value || "").toLowerCase().includes(search));
+    return matchesCategory && matchesSearch;
+  });
+
+  if (sort === "low") filtered.sort((a,b) => a.price - b.price);
+  if (sort === "high") filtered.sort((a,b) => b.price - a.price);
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state"><div style="font-size:45px;margin-bottom:12px">🔎</div><h3>No items found</h3><p>Try another search or category.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <article class="item-card">
+      ${getImage(item)}
+      <div class="item-info">
+        <span class="item-category">${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.name)}</h3>
+        <p class="location">📍 ${escapeHtml(item.location)}</p>
+        <p class="price">EGP ${Number(item.price).toLocaleString()} <small>/ day</small></p>
+        <div class="card-actions">
+          <button class="secondary-btn" onclick="showDetails(${item.id})">Details</button>
+          <button class="primary-btn" onclick="startRental(${item.id})">Rent</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+  selectedCategory = button.dataset.category;
+  renderItems();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderItems);
+document.getElementById("sortSelect").addEventListener("change", renderItems);
+
+function showDetails(id) {
+  const item = items.find(entry => entry.id === id);
+  if (!item) return;
+
+  const content = document.getElementById("detailContent");
+
+  content.innerHTML = `
+    <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+    <div class="detail-image">
+      ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.name)}">` : getEmoji(item)}
+    </div>
+    <span class="item-category">${escapeHtml(item.category)}</span>
+    <h2 style="margin-top:12px">${escapeHtml(item.name)}</h2>
+    <p class="location">📍 ${escapeHtml(item.location)}</p>
+    <p class="price">EGP ${Number(item.price).toLocaleString()} <small>/ day</small></p>
+    <p class="detail-description">${escapeHtml(item.description)}</p>
+    <button class="primary-btn full-btn" onclick="startRental(${item.id})">Request to Rent</button>
+    ${item.custom ? `<button class="secondary-btn full-btn" style="margin-top:10px" onclick="deleteItem(${item.id})">Delete Listing</button>` : ""}
+  `;
+
+  openModal("detailModal");
+}
+
+function openListing() {
+  document.getElementById("listingForm").reset();
+  openModal("listingModal");
+}
+
+document.getElementById("listingForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const imageFile = document.getElementById("itemImage").files[0];
+
+  if (imageFile && imageFile.size > 2 * 1024 * 1024) {
+    showNotice("Image must be 2MB or smaller.");
+    return;
+  }
+
+  const newItem = {
+    id: Date.now(),
+    name: document.getElementById("itemName").value.trim(),
+    category: document.getElementById("itemCategory").value,
+    location: document.getElementById("itemLocation").value.trim(),
+    price: Number(document.getElementById("itemPrice").value),
+    description: document.getElementById("itemDescription").value.trim(),
+    emoji: categoryEmojis[document.getElementById("itemCategory").value] || "📦",
+    image: "",
+    custom: true
+  };
+
+  const addItem = imageData => {
+    newItem.image = imageData || "";
+    items.push(newItem);
+    saveItems();
+    renderItems();
+    closeModal("listingModal");
+    showNotice("Your item has been published!");
+  };
+
+  if (imageFile) {
+    const reader = new FileReader();
+    reader.onload = event => addItem(event.target.result);
+    reader.readAsDataURL(imageFile);
+  } else {
+    addItem("");
+  }
+});
+
+function deleteItem(id) {
+  if (!confirm("Are you sure you want to delete this listing?")) return;
+
+  items = items.filter(item => item.id !== id);
+  saveItems();
+  closeModal("detailModal");
+  renderItems();
+  showNotice("Listing deleted.");
+}
+
+function startRental(id) {
+  const item = items.find(entry => entry.id === id);
+  if (!item) return;
+
+  selectedItem = item;
+
+  document.getElementById("requestItemName").textContent =
+    `${item.name} · EGP ${Number(item.price).toLocaleString()} per day`;
+
+  const today = new Date();
+  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString().split("T")[0];
+
+  document.getElementById("rentalDate").min = localDate;
+  document.getElementById("rentalDate").value = localDate;
+  document.getElementById("rentalDays").value = 1;
+
+  updateEstimate();
+  closeModal("detailModal");
+  openModal("requestModal");
+}
+
+function updateEstimate() {
+  if (!selectedItem) return;
+
+  const days = Number(document.getElementById("rentalDays").value) || 0;
+  const total = days * selectedItem.price;
+
+  document.getElementById("rentalEstimate").textContent =
+    `Estimated total: EGP ${total.toLocaleString()}`;
+}
+
+document.getElementById("rentalDays").addEventListener("input", updateEstimate);
+
+document.getElementById("requestForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!selectedItem) return;
+
+  const startDate = document.getElementById("rentalDate").value;
+  const days = Number(document.getElementById("rentalDays").value);
+  const name = document.getElementById("renterName").value.trim();
+  const email = document.getElementById("renterEmail").value.trim();
+
+  if (!startDate || days < 1 || !name || !email) {
+    showNotice("Please complete all fields.");
+    return;
+  }
+
+  const total = days * selectedItem.price;
+
+  requests.push({
+    id: Date.now(),
+    itemId: selectedItem.id,
+    itemName: selectedItem.name,
+    name,
+    email,
+    startDate,
+    days,
+    total,
+    status: "Pending"
+  });
+
+  saveRequests();
+  closeModal("requestModal");
+  document.getElementById("requestForm").reset();
+  showNotice("Your rental request has been saved!");
+});
+
+function showRequests(event) {
+  if (event) event.preventDefault();
+
+  const content = document.getElementById("requestsContent");
+
+  if (!requests.length) {
+    content.innerHTML = `<div class="empty-state"><div style="font-size:40px">📋</div><p>You haven't made any rental requests yet.</p></div>`;
+  } else {
+    content.innerHTML = requests.map(request => `
+      <div class="request-card">
+        <strong>${escapeHtml(request.itemName)}</strong>
+        <p>Renter: ${escapeHtml(request.name)}</p>
+        <p>Email: ${escapeHtml(request.email)}</p>
+        <p>Start Date: ${escapeHtml(request.startDate)}</p>
+        <p>Duration: ${request.days} days</p>
+        <p>Estimated Total: EGP ${Number(request.total).toLocaleString()}</p>
+        <p>Status: ${escapeHtml(request.status)}</p>
+      </div>
+    `).join("");
+  }
+
+  openModal("requestsModal");
+}
+
+renderItems();
+</script>
+</body>
+</html>
